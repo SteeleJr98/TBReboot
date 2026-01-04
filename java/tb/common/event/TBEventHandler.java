@@ -279,7 +279,7 @@ public class TBEventHandler {
 			if (event.harvester.dimension == TBConfig.cascadeDimID) {
 				if (event.block == Blocks.tallgrass || event.block == Blocks.double_plant) {
 
-					if (event.harvester.worldObj.rand.nextInt(1000) == 0 || TBCore.isDev) {
+					if (event.harvester.worldObj.rand.nextInt(TBConfig.stringDropChance) == 0 || TBCore.isDev) {
 						event.drops.add(new ItemStack(TBItems.resource, 1, 9));
 					}
 					
