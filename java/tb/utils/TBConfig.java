@@ -39,7 +39,8 @@ public class TBConfig {
 		cascadeDimReset = cfg.getInt("cascadeDimReset", "General", 1, 1, 200, "Number of hours Dimension exists before resetting scale");
 		resetTries = cfg.getInt("resetTries", "General", 10, 1, 255, "Number of attemps to delete the Dimension on reset");
 		cascadeDimSPM = cfg.getInt("cascadeDimSPM", "General", 1, 1, 60, "Lightning strikes per X minutes on average");
-
+		stringDropChance = cfg.getInt("stringDropChance", "General", 50, 5, 100, "How often, one in set config, the cascade grass will drop cascade string");
+		
 		allowTobacco = cfg.getBoolean("allowTobacco", "General", true, "If set to false the tobacco will be disabled - there will be no recipes/no entries in Thaumonomicon");
 		minBlazePowderFromPyrofluid = cfg.getInt("minBlazePowderFromPyrofluid", "Pyrofluid", 5, 0, 2147483647, "");
 		maxBlazePowderFromPyrofluid = cfg.getInt("maxBlazePowderFromPyrofluid", "Pyrofluid", 37, 0, 2147483647, "");
@@ -124,6 +125,7 @@ public class TBConfig {
 	public static int[] pendantDimBlacklistDefault = {1};
 	public static int collectorAmount;
 	public static int collectorDist;
+	public static int stringDropChance;
 
 	public static Configuration getConfiguration() {
 		return cfg;
