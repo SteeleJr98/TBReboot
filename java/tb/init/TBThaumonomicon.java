@@ -977,6 +977,31 @@ public class TBThaumonomicon {
 
 		ShapedArcaneRecipe cascadeCollectorRec = new ShapedArcaneRecipe("TB.CascadeCollector", TBBlocks.cascadeCollector, (new AspectList().add(Aspect.WATER, 5).add(Aspect.AIR, 5).add(Aspect.ORDER, 10)), new Object[] {" T ", "STS", "FBF", Character.valueOf('T'), new ItemStack(ConfigBlocks.blockTube, 1, 0), Character.valueOf('S'), new ItemStack(TBItems.resource, 1, 9), Character.valueOf('F'), new ItemStack(ConfigItems.itemResource, 1, 8), Character.valueOf('B'), new ItemStack(ConfigBlocks.blockMetalDevice, 1, 9)});
 
+		ItemStack[] cobbleGenItems = new ItemStack[] {
+				new ItemStack(ConfigItems.itemFocusExcavation, 1, 0),
+				new ItemStack(ConfigItems.itemShard, 1, 5),
+				new ItemStack(ConfigBlocks.blockMetalDevice, 1, 14),
+				new ItemStack(Items.gold_ingot, 1, 0),
+				new ItemStack(Items.water_bucket, 1, 0),
+				new ItemStack(Items.water_bucket, 1, 0),
+				new ItemStack(Items.water_bucket, 1, 0),
+				new ItemStack(Items.gold_ingot, 1, 0),
+				new ItemStack(Blocks.piston, 1, 0),
+				new ItemStack(ConfigItems.itemShard, 1, 5),
+				new ItemStack(ConfigBlocks.blockWoodenDevice, 1, 5),
+				new ItemStack(ConfigItems.itemShard, 1, 5),
+				new ItemStack(Blocks.piston, 1, 0),
+				new ItemStack(Items.gold_ingot, 1, 0),
+				new ItemStack(Items.lava_bucket, 1, 0),
+				new ItemStack(Items.lava_bucket, 1, 0),
+				new ItemStack(Items.lava_bucket, 1, 0),
+				new ItemStack(Items.gold_ingot, 1, 0),
+				new ItemStack(ConfigBlocks.blockMetalDevice, 1, 14),
+				new ItemStack(ConfigItems.itemShard, 1, 5)
+		};
+		
+		InfusionRecipe cobbleGenRec = new InfusionRecipe("TB.CobbleGen", new ItemStack(TBBlocks.cobbleGen, 1, 0), 4, (new AspectList().add(Aspect.EARTH, 30).add(Aspect.MINE, 20).add(Aspect.ENERGY, 15).add(Aspect.MECHANISM, 20).add(Aspect.ENTROPY, 30)), new ItemStack(TBBlocks.ironGreatwood), cobbleGenItems);
+		
 		ThaumcraftApi.addWarpToItem(new ItemStack(TBItems.tobacco, 1, 1), 1);
 		ThaumcraftApi.addWarpToItem(new ItemStack(TBItems.nodeFoci, 1, 1), 1);
 		ThaumcraftApi.addWarpToItem(new ItemStack(TBItems.nodeFoci, 1, 9), 2);
@@ -1522,6 +1547,12 @@ public class TBThaumonomicon {
 		(new ResearchItem("TB.CascadeCollector", "THAUMICBASES", (new AspectList().add(Aspect.AIR, 5).add(Aspect.WATER, 5).add(Aspect.VOID, 5)), 16, 5, 2, new ItemStack(TBBlocks.cascadeCollector))
 		.setPages(new ResearchPage[] {new ResearchPage("tb.rec.cascadeCollector.page.0"), new ResearchPage(cascadeCollectorRec)})
 		.setParents(new String[] {"TB.CascadeDim"})
+		.setConcealed())
+		.registerResearchItem();
+		
+		(new ResearchItem("TB.CobbleGen", "THAUMICBASES", (new AspectList().add(Aspect.EARTH, 5).add(Aspect.MINE, 5).add(Aspect.ENTROPY, 5).add(Aspect.GREED, 5)), -1, -6, 3, new ItemStack(TBBlocks.cobbleGen))
+		.setPages(new ResearchPage[] {new ResearchPage("tb.rec.cobbleGen.page.0"), new ResearchPage(cobbleGenRec)})
+		.setParents(new String[] {"TB.StrongEntropy", "ARCANEBORE"})
 		.setConcealed())
 		.registerResearchItem();
 		
@@ -2385,6 +2416,7 @@ public class TBThaumonomicon {
 		ThaumcraftApi.getCraftingRecipes().add(voidCompassRec);
 		
 		ThaumcraftApi.getCraftingRecipes().add(cascadeCollectorRec);
+		ThaumcraftApi.getCraftingRecipes().add(cobbleGenRec);
 		
 
 		int n;

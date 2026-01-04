@@ -6,6 +6,7 @@ import tb.common.tile.TileAutoDeconstructor;
 import tb.common.tile.TileBraizer;
  import tb.common.tile.TileCampfire;
 import tb.common.tile.TileCascadeCollector;
+import tb.common.tile.TileCobbleGen;
 import tb.common.tile.TileEntityDeconstructor;
  import tb.common.tile.TileNodeLinker;
  import tb.common.tile.TileNodeManipulator;
@@ -26,7 +27,7 @@ import tb.common.tile.TileEntityDeconstructor;
      GameRegistry.registerTileEntity(TileBraizer.class, "tb.brazier");
      GameRegistry.registerTileEntity(TileAutoDeconstructor.class, "tb.autoConst");
      GameRegistry.registerTileEntity(TileCascadeCollector.class, "tb.cascadeCollector");
-     
+     GameRegistry.registerTileEntity(TileCobbleGen.class, "tb.cobbleGen");
    }
  }
 

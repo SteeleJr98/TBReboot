@@ -98,6 +98,7 @@ tile.tb.autoDeconst.name=Auto Scanner
 tile.tb.cascadeBlock.name=Void Cascade
 tile.tb.cascadeCollector.name=Cascade Collector
 
+tile.tb.cobbleGen.name=Cobble Generator
 
 #dimension
 tb.dimCascade.name=Cascade Dimension
@@ -491,6 +492,10 @@ tb.rec.voidCompass.page.0=By infusing a normal, everyday compass with a bit of t
 tc.research_name.TB.CascadeCollector=Cascade Collector
 tc.research_text.TB.CascadeCollector=Lightning in a bottle
 tb.rec.cascadeCollector.page.0=Rifling through your notes you've come to realize, although the weather can sometimes get a little dark and moody, you have no real way to capture that essence in your magical endeavours. Perhaps offering a grounding point in an area where storms are ever so present would allow you to filter out some of that raw power being released from the sky and capture it in a vessel. Note that due to the potency of the energy, you can only fill some jars part way.
+
+tc.research_name.TB.CobbleGen=Cobble Generation
+tc.research_text.TB.CobbleGen=I got a rock
+tb.rec.cobbleGen.page.0=There comes a time in any thaumaturge's life where you realize you just have too much of that cracked, useless stone. There also comes a time, however, where you just don't have enough. As fun as it is to rip apart the earth that lay under your basement, the cavernous dark pits you're now stuck with are less than desirable... Well, back to basics! By flowing some water and lava together and pushing the results into a central area, you can use that arcane bore, supercharged with entropic energy, to form a convenient source of cobble. Production ramps with availability of Perditio centivis. This block draws directly from an energized node, as any relays may cause noise.
 
 #Research from TC4
 tc.research_name.TB.INFUSIONENCHANTMENT=Infusion Enchantment

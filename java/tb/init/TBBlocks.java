@@ -18,6 +18,7 @@ import tb.common.block.BlockBriar;
 import tb.common.block.BlockCampfire;
 import tb.common.block.BlockCascadeCollector;
 import tb.common.block.BlockCascadePortal;
+import tb.common.block.BlockCobbleGen;
 import tb.common.block.BlockCryingObelisk;
 import tb.common.block.BlockCrystalBlock;
 import tb.common.block.BlockCrystalSlab;
@@ -156,7 +157,7 @@ public class TBBlocks {
 		DummySteele.registerBlock(autoDeconst, "autoDeconst", core, ItemBlock.class);
 		DummySteele.registerBlock(cascadeBlock, "cascade", core, ItemBlock.class);
 		DummySteele.registerBlock(cascadeCollector, "cascadeCollector", core, ItemBlock.class);
-
+		DummySteele.registerBlock(cobbleGen, "cobbleGen", core, ItemBlock.class);
 
 
 
@@ -222,6 +223,7 @@ public class TBBlocks {
 	public static Block autoDeconst = (new BlockAutoDeconstructor()).setBlockName("tb.autoDeconst").setBlockTextureName("thaumicbases:autoDeconst/");
 
 	public static Block cascadeCollector = (new BlockCascadeCollector().setBlockName("tb.cascadeCollector").setBlockTextureName("thaumicbases:cascadeCollector/"));
+	public static Block cobbleGen = (new BlockCobbleGen().setBlockName("tb.cobbleGen").setBlockTextureName("thaumicbases:cobbleGen/"));
 	
 	public static final Class<TBCore> core = TBCore.class;
 }

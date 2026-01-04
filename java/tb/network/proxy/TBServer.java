@@ -9,6 +9,7 @@ import net.minecraft.world.World;
 import scala.reflect.internal.Trees.New;
 import tb.common.inventory.ContainerAutoDeconstructor;
 import tb.common.inventory.ContainerCascadeCollector;
+import tb.common.inventory.ContainerCobbleGen;
 import tb.common.inventory.ContainerOverchanter;
 import tb.common.inventory.ContainerRevolver;
 import tb.common.inventory.ContainerSneakyGrab;
@@ -65,6 +66,9 @@ implements IGuiHandler
 			}
 			if (ID == 4331824) {
 				return new ContainerCascadeCollector(player.inventory, world.getTileEntity(x, y, z));
+			}
+			if (ID == 4331828) {
+				return new ContainerCobbleGen(player.inventory, world.getTileEntity(x, y, z));
 			}
 
 
