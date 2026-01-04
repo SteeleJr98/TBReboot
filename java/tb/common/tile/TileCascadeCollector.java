@@ -119,7 +119,7 @@ public class TileCascadeCollector extends TileEntity implements IInventory {
 
 	@Override
 	public boolean hasCustomInventoryName() {
-		return false;
+		return true;
 	}
 
 	@Override

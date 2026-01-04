@@ -2,6 +2,8 @@ package tb.client.render.item;
 
 import java.awt.Color;
 import java.lang.reflect.Field;
+import java.util.logging.Level;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.client.model.ModelRenderer;
@@ -27,6 +29,7 @@ import net.minecraftforge.client.model.AdvancedModelLoader;
 import net.minecraftforge.client.model.IModelCustom;
 import org.lwjgl.opengl.GL11;
 import tb.common.item.ItemCastingBracelet;
+import tb.core.TBCore;
 import thaumcraft.client.lib.UtilsFX;
 import thaumcraft.client.renderers.block.BlockRenderer;
 import thaumcraft.client.renderers.models.gear.ModelWand;
@@ -184,7 +187,13 @@ public class CastingBraceletRenderer implements IItemRenderer {
 				float minV = icon.getMinV();
 				float maxU = icon.getMaxU();
 				float maxV = icon.getMaxV();
-				RenderManager.instance.renderEngine.bindTexture(TextureMap.locationItemsTexture);
+				try {
+					RenderManager.instance.renderEngine.bindTexture(TextureMap.locationItemsTexture);
+				}
+				catch (Exception e) {
+					TBCore.TBLogger.warn("idk");
+				}
+				
 				GL11.glPushMatrix();
 				GL11.glTranslatef(-0.25F, -0.1F, 0.0275F);
 				GL11.glScaled(0.5D, 0.5D, 0.5D);
