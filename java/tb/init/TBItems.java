@@ -35,6 +35,7 @@ import tb.common.item.ItemThauminitePickaxe;
 import tb.common.item.ItemThauminiteShears;
 import tb.common.item.ItemThauminiteShovel;
 import tb.common.item.ItemThauminiteSword;
+import tb.common.item.ItemTobaccoPouch;
 import tb.common.item.ItemVoidCompass;
 import tb.common.item.ItemVoidFlintAndSteel;
 import tb.common.item.ItemVoidShears;
@@ -103,13 +104,15 @@ public class TBItems {
 
 			//DummySteele.registerItem(sleepPill, "sleepingPill", core);
 			//DummySteele.registerItem(fociCraftingTest, "fociCraftingTest", core);
-			
+			DummySteele.registerItem(tobaccoPouch, "tobaccoPouch", core);
 		}
 		
 		DummySteele.registerItem(cascadeDispel, "cascadeDispel", core);
 		DummySteele.registerItem(attunedCascadePendant, "attunedCascadePendant", core);
 		
 		DummySteele.registerItem(voidCompass, "voidCompass", core);
+		
+		
 		
 		DummySteele.registerItem(fociDecompose, "fociDecompose", core);
 
@@ -227,6 +230,7 @@ public class TBItems {
 	
 	public static Item attunedCascadePendant = (new ItemAttunedCascadePendant()).setUnlocalizedName("attunedCascadePendant").setTextureName("thaumicbases:cascadeDispel");
 	public static Item voidCompass = (new ItemVoidCompass()).setUnlocalizedName("voidCompass").setTextureName("thaumicbases:voidCompass");
+	public static Item tobaccoPouch = (new ItemTobaccoPouch()).setUnlocalizedName("tobaccoPouch").setTextureName("thaumicbases:tobaccoPouch");
 	
 	public static final Class<TBCore> core = TBCore.class;
 }
