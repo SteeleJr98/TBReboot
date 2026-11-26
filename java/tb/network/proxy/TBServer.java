@@ -14,6 +14,7 @@ import tb.common.inventory.ContainerOverchanter;
 import tb.common.inventory.ContainerRevolver;
 import tb.common.inventory.ContainerSneakyGrab;
 import tb.common.inventory.ContainerThaumicAnvil;
+import tb.common.inventory.ContainerTobaccoPouch;
 import tb.common.inventory.ContainerVoidAnvil;
 import thaumcraft.common.container.ContainerArcaneWorkbench;
 import thaumcraft.common.tiles.TileArcaneWorkbench;
@@ -69,6 +70,9 @@ implements IGuiHandler
 			}
 			if (ID == 4331828) {
 				return new ContainerCobbleGen(player.inventory, world.getTileEntity(x, y, z));
+			}
+			if (ID == 433830) {
+				return new ContainerTobaccoPouch(player.inventory, world, x, y, z);
 			}
 
 

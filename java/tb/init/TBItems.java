@@ -16,6 +16,7 @@ import tb.common.item.ItemBloodyArmor;
 import tb.common.item.ItemCascadeDispel;
 import tb.common.item.ItemCastingBracelet;
 import tb.common.item.ItemConcentratedTaint;
+import tb.common.item.ItemDebugBucket;
 import tb.common.item.ItemDebugStick;
 import tb.common.item.ItemHerobrinesScythe;
 import tb.common.item.ItemKnoseFragment;
@@ -95,6 +96,7 @@ public class TBItems {
 		DummySteele.registerItem(corruptedPipe, "corruptedPipe", core);
 
 		DummySteele.registerItem(voidSeed, "voidSeed", core);
+		DummySteele.registerItem(tobaccoPouch, "tobaccoPouch", core);
 
 		//Dev items here
 		if (TBCore.isDev) {
@@ -104,7 +106,8 @@ public class TBItems {
 
 			//DummySteele.registerItem(sleepPill, "sleepingPill", core);
 			//DummySteele.registerItem(fociCraftingTest, "fociCraftingTest", core);
-			DummySteele.registerItem(tobaccoPouch, "tobaccoPouch", core);
+			
+			DummySteele.registerItem(debugBucket, "debugBucket", core);
 		}
 		
 		DummySteele.registerItem(cascadeDispel, "cascadeDispel", core);
@@ -154,7 +157,7 @@ public class TBItems {
 	public static Item debugStick = new ItemDebugStick().setUnlocalizedName("debugStick").setTextureName("thaumicbases:debugStick");
 	public static Item fociCraftingTest = (new FociCraftTest()).setUnlocalizedName("fociCraftingTest").setTextureName("thaumicbases:foci/crafting/foci");
 	public static Item fociDecompose = (new FociDecompose()).setUnlocalizedName("decomposeFoci").setTextureName("thaumicbases:foci/decompose/foci");
-
+	public static Item debugBucket = new ItemDebugBucket().setUnlocalizedName("debugBucket").setTextureName("thaumicbases:debugBucket");
 
 
 	public static Item resource = (new TBResource()).setUnlocalizedName("resource");

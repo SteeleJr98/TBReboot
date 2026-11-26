@@ -21,12 +21,32 @@ public class ItemSmokingPipe extends Item {
 	}
 
 
-	public ItemStack getTobacco(EntityPlayer p) {
+	public ItemStack getTobacco(EntityPlayer p, boolean remove) {
 		for (int i = 0; i < p.inventory.getSizeInventory(); i++) {
 
 			ItemStack stk = p.inventory.getStackInSlot(i);
-			if (stk != null && stk.getItem() != null && stk.getItem() instanceof ITobacco)
-				return stk; 
+			
+			if (stk != null && stk.getItem() != null && stk.getItem() instanceof ItemTobaccoPouch) {
+				ItemStack[] tList = ((ItemTobaccoPouch)stk.getItem()).getInventory(stk);
+				for (int j = 0; j < tList.length; j++) {
+					if (tList[j] != null) {
+						if (tList[j].getItem() instanceof ITobacco) {
+							if (remove) {
+								tList[j].stackSize--;
+								if (tList[j].stackSize == 0) {
+									tList[j] = null;
+								}
+								((ItemTobaccoPouch)stk.getItem()).setInventory(stk, tList);
+							}
+							return tList[j];
+						}
+					}
+				}
+			}
+			
+//			if (stk != null && stk.getItem() != null && stk.getItem() instanceof ITobacco) {
+//				return stk;
+//			}
 		} 
 		return null;
 	}
@@ -34,7 +54,7 @@ public class ItemSmokingPipe extends Item {
 
 	@Override
 	public ItemStack onItemRightClick(ItemStack stack, World w, EntityPlayer player) {
-		if (getTobacco(player) != null)
+		if (getTobacco(player, false) != null)
 			player.setItemInUse(stack, getMaxItemUseDuration(stack)); 
 		return stack;
 	}
@@ -66,18 +86,12 @@ public class ItemSmokingPipe extends Item {
 	@Override
 	public ItemStack onEaten(ItemStack stack, World w, EntityPlayer player) {
 		if (!w.isRemote) {
-			ItemStack tobacco = getTobacco(player);
+			ItemStack tobacco = getTobacco(player, false);
 			ITobacco t = ITobacco.class.cast(tobacco.getItem());
 			//MessageLogging.sendFromServer("Item Cast to ITobacco");
 			t.performTobaccoEffect(player, tobacco.getItemDamage(), this.isSilverwood);
 			if (!player.capabilities.isCreativeMode) {
-				for (int i = 0; i < player.inventory.getSizeInventory(); i++) {
-					ItemStack stk = player.inventory.getStackInSlot(i);
-					if (stk != null && stk.getItem() != null && stk.getItem() instanceof ITobacco) {
-						player.inventory.decrStackSize(i, 1);
-						break;
-					} 
-				}
+				getTobacco(player, true);
 			}
 
 		}

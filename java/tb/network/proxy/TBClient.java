@@ -31,6 +31,7 @@ import tb.client.gui.GuiRevolver;
 import tb.client.gui.GuiSneakyGrab;
 import tb.client.gui.GuiVoidAnvil;
 import tb.client.gui.GuiThaumicAnvil;
+import tb.client.gui.GuiTobaccoPouch;
 import tb.client.gui.GuiAutoDeconstructor;
 import tb.client.gui.GuiCascadeCollector;
 import tb.client.gui.GuiCobbleGen;
@@ -112,6 +113,9 @@ public class TBClient extends TBServer {
 			}
 			if (ID == 4331828) {
 				return new GuiCobbleGen(player.inventory, world, x, y, z);
+			}
+			if (ID == 433830) {
+				return new GuiTobaccoPouch(player.inventory, world, x, y, z);
 			}
 
 

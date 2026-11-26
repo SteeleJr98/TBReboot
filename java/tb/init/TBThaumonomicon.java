@@ -2152,6 +2152,7 @@ public class TBThaumonomicon {
 
 		if (TBConfig.allowTobacco) {
 
+			ShapedArcaneRecipe pouchRecipe = new ShapedArcaneRecipe("TB.Tobacco", TBItems.tobaccoPouch, (new AspectList()).add(Aspect.ORDER, 1).add(Aspect.EARTH, 1), new Object[] { "SSS", "LTL", " L ", Character.valueOf('S'), new ItemStack(Items.string), Character.valueOf('T'), new ItemStack(Items.stick), Character.valueOf('L'), new ItemStack(Items.leather) });
 
 			ShapelessArcaneRecipe saturatingTobaccoRec = new ShapelessArcaneRecipe("TB.Tobacco.Saturating", new ItemStack(TBItems.tobacco, 1, 3), (new AspectList()).add(Aspect.EARTH, 10).add(Aspect.FIRE, 10).add(Aspect.WATER, 10), new Object[] { new ItemStack(TBItems.tobacco, 1, 0), new ItemStack(Items.pumpkin_seeds) });
 			ShapelessArcaneRecipe saturatingTobaccoRecM = new ShapelessArcaneRecipe("TB.Tobacco.Saturating", new ItemStack(TBItems.tobacco, 1, 3), (new AspectList()).add(Aspect.EARTH, 10).add(Aspect.FIRE, 10).add(Aspect.WATER, 10), new Object[] { new ItemStack(TBItems.tobacco, 1, 0), new ItemStack(Items.melon_seeds) });
@@ -2204,7 +2205,7 @@ public class TBThaumonomicon {
 			.setPages(new ResearchPage[] {
 
 
-					new ResearchPage("tb.rec.tobacco.page.0"), new ResearchPage(tobaccoSeedRec), new ResearchPage("tb.rec.tobacco.page.1"), new ResearchPage((IArcaneRecipe)pipeRecipe), new ResearchPage((IArcaneRecipe)pestleRecipe), new ResearchPage((IArcaneRecipe)genTobaccoRec), new ResearchPage("tb.rec.tobacco.page.2")
+					new ResearchPage("tb.rec.tobacco.page.0"), new ResearchPage(tobaccoSeedRec), new ResearchPage("tb.rec.tobacco.page.1"), new ResearchPage((IArcaneRecipe)pipeRecipe), new ResearchPage((IArcaneRecipe)pestleRecipe), new ResearchPage((IArcaneRecipe)genTobaccoRec), new ResearchPage("tb.rec.tobacco.page.3"), new ResearchPage((IArcaneRecipe)pouchRecipe), new ResearchPage("tb.rec.tobacco.page.2")
 
 
 
@@ -2327,6 +2328,7 @@ public class TBThaumonomicon {
 			ThaumcraftApi.getCraftingRecipes().add(sanityTobaccoRec);
 			ThaumcraftApi.getCraftingRecipes().add(homewardTobaccoRec);
 			ThaumcraftApi.getCraftingRecipes().add(silverwoodPipeRec);
+			ThaumcraftApi.getCraftingRecipes().add(pouchRecipe);
 			
 		}
 		ThaumcraftApi.getCraftingRecipes().add(voidSeedRec);
@@ -2417,6 +2419,7 @@ public class TBThaumonomicon {
 		
 		ThaumcraftApi.getCraftingRecipes().add(cascadeCollectorRec);
 		ThaumcraftApi.getCraftingRecipes().add(cobbleGenRec);
+		
 		
 
 		int n;
