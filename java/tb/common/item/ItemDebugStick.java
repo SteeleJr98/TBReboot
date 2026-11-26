@@ -24,6 +24,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import tb.utils.DummySteele;
 import tb.utils.TBUtils;
+import thaumcraft.common.entities.monster.boss.EntityCultistLeader;
 
 public class ItemDebugStick extends Item {
 
@@ -34,12 +35,19 @@ public class ItemDebugStick extends Item {
 
 	public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int p_77648_7_, float hitX, float hitY, float hitZ) {
 
-		Block block = world.getBlock(x, y, z);
+//		Block block = world.getBlock(x, y, z);
+//		if (!world.isRemote) {
+//			int eX = (int) player.posX + 5;
+//			int eZ = (int) player.posZ + 5;
+//			int eY = TBUtils.getTopBlock(world, eX, eZ);
+//			world.createExplosion(null, eX, eY + 1, eZ, 5, false);
+//		}
+		
 		if (!world.isRemote) {
-			int eX = (int) player.posX + 5;
-			int eZ = (int) player.posZ + 5;
-			int eY = TBUtils.getTopBlock(world, eX, eZ);
-			world.createExplosion(null, eX, eY + 1, eZ, 5, false);
+			EntityCultistLeader leader = new EntityCultistLeader(world);
+			leader.posX = x;
+			leader.posY = y + 0.2D;
+			leader.posZ = z;
 		}
 
 		return true;

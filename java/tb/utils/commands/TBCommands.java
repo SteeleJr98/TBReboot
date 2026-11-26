@@ -20,6 +20,7 @@ public class TBCommands {
 		event.registerServerCommand((ICommand)new CommandScanAll());
 		event.registerServerCommand((ICommand)new CommandCascadeChunk());
 		event.registerServerCommand((ICommand)new CommandCollector());
+		event.registerServerCommand((ICommand)new CommandFillBlock());
 	}
 
 }

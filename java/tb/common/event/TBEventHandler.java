@@ -31,6 +31,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.item.EntityEnderPearl;
 import net.minecraft.entity.item.EntityMinecart;
+import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityPig;
 import net.minecraft.entity.player.EntityPlayer;
@@ -63,6 +64,7 @@ import net.minecraftforge.event.entity.player.EntityInteractEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 import net.minecraftforge.event.world.BlockEvent;
 import net.minecraftforge.event.world.WorldEvent;
@@ -71,6 +73,7 @@ import net.minecraftforge.event.world.WorldEvent.Save;
 import tb.asm.TBCoreTransformer;
 import tb.common.item.ItemAttunedCascadePendant;
 import tb.common.item.ItemCascadeDispel;
+import tb.common.item.ItemDebugStick;
 import tb.common.item.ItemThauminiteArmor;
 import tb.common.item.ItemVoidCompass;
 import tb.common.tile.TileCascadeCollector;
@@ -92,6 +95,7 @@ import thaumcraft.common.config.Config;
 import thaumcraft.common.items.wands.ItemWandCasting;
 import thaumcraft.common.lib.network.PacketHandler;
 import thaumcraft.common.lib.network.playerdata.PacketResearchComplete;
+import thaumcraft.common.lib.utils.EntityUtils;
 
 
 
@@ -355,7 +359,20 @@ public class TBEventHandler {
 			}
 		}
 	}
-
+	
+	@SubscribeEvent
+	public void playerInteractEvent(EntityInteractEvent event) {
+		if (!event.entityPlayer.worldObj.isRemote) {
+			if (event.entityPlayer.getCurrentEquippedItem() != null) {
+				if (event.entityPlayer.getCurrentEquippedItem().getItem() instanceof ItemDebugStick) {
+					event.entityPlayer.addChatComponentMessage(new ChatComponentText("asdf"));
+					
+					EntityUtils.makeChampion((EntityMob) event.target, false);
+				}
+				
+			}
+		}
+	}
 	
 //	@SubscribeEvent
 //	public void lightningSpawnPortal(EntityJoinWorldEvent event) {
@@ -417,8 +434,15 @@ public class TBEventHandler {
 	//  }
 
 
-
-
+	@SubscribeEvent
+	public void playerBreakBlockWithStick(BlockEvent.BreakEvent event) {
+		EntityPlayer player = event.getPlayer();
+		if (player.getCurrentEquippedItem() != null) {
+			if (player.getCurrentEquippedItem().getItem() instanceof ItemDebugStick) {
+				player.addChatComponentMessage(new ChatComponentText("X: " + event.x + " Y: " + event.y + " Z: " + event.z));
+			}
+		}
+	}
 
 
 }
