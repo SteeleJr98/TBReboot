@@ -1,5 +1,8 @@
 package tb.common.item;
 
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.passive.EntityCow;
+import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.Item;
@@ -17,13 +20,7 @@ public class ItemDebugBucket extends Item {
 	
 	public boolean onItemUse(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int p_77648_7_, float hitX, float hitY, float hitZ) {
 		
-		if (!stack.hasTagCompound()) {
-			String locationString = x + ":" + y + ":" + z;
-			ItemStack newStack = new ItemStack(TBItems.debugBucket);
-			newStack.setTagInfo("loc", (NBTBase) new NBTTagString(locationString));
-			
-			player.inventory.setInventorySlotContents(player.inventory.currentItem, newStack);
-		}
+
 		
 		return true;
 	}
