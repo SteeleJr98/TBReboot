@@ -34,6 +34,7 @@ import tb.common.enchantment.EnchantmentHandler;
 import tb.common.entity.EntityRevolverBullet;
 import tb.common.event.TBEventHandler;
 import tb.common.event.TBFMLEventHandler;
+import tb.common.event.TBPlayerWatcher;
 import tb.common.item.ItemEyeInstable;
 import tb.handlers.DimesnionTickHandler;
 import tb.handlers.KeyHandler;
@@ -60,7 +61,7 @@ import tb.utils.commands.TBCommands;
 public class TBCore {
 	
 	public static final String modid = "thaumicbases";
-	public static final String version = "2.4.2";
+	public static final String version = "2.4.7";
 	public static final String name = "Thaumic Bases Reboot";
 	public static final String serverProxy = "tb.network.proxy.TBServer";
 	public static final String clientProxy = "tb.network.proxy.TBClient";
@@ -99,7 +100,7 @@ public class TBCore {
 		if (isDev) {
 			Color c;
 			//Logging.writeToConsole(Level.INFO, "Dev environment detected, Loading dev tools...");
-			TBLogger.log(Level.INFO, "Dev environment detected, Loading dev tools...");
+			TBLogger.log(Level.INFO, "Dev flag enabled, Loading dev tools...");
 			//		 for(int i = 0; i < 10; i++) {
 			//			 Logging.writeToConsole(Level.INFO, "");
 			//		 }
@@ -135,6 +136,7 @@ public class TBCore {
 	public void init(FMLInitializationEvent event) {
 		MinecraftForge.EVENT_BUS.register(new EnchantmentHandler());
 		MinecraftForge.EVENT_BUS.register(new TBEventHandler());
+		MinecraftForge.EVENT_BUS.register(new TBPlayerWatcher());
 		FMLCommonHandler.instance().bus().register(new TBFMLEventHandler());
 		FMLCommonHandler.instance().bus().register(new DimesnionTickHandler());
 		if (isDev) {
