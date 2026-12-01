@@ -14,6 +14,7 @@ import net.minecraft.dispenser.PositionImpl;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemSeeds;
 import net.minecraft.item.ItemStack;
@@ -26,6 +27,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.EnumPlantType;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
+import tb.init.TBBlocks;
 
 
 
@@ -228,12 +230,22 @@ public class BlockTBPlant extends BlockBush implements IGrowable {
 		ArrayList<ItemStack> ret = new ArrayList<ItemStack>();
 
 		if (metadata >= this.growthStages - 1) {
+			
+//			//multi tobacco plant
+//			if (world.getBlock(x, y, z).getUnlocalizedName().equals(TBBlocks.multiTobacco.getUnlocalizedName())) {
+//				
+//				if (metadata)
+//				
+//				ret.add(new ItemStack(Items.ghast_tear));
+//				return ret;
+//			}
+			
 			int i;
 			for (i = 0; i < ((world.rand.nextDouble() * fortune > 0.75D) ? 2 : 1); i++) {
 
 				if (world.rand.nextInt(this.growthStages) <= metadata) {
 					if (this.dropSeed != null) {
-
+						if (world.getBlock(x, y, z).getUnlocalizedName().equals(TBBlocks.multiTobacco.getUnlocalizedName())) {break;}
 						ret.add(this.dropSeed.copy());
 						if (this.dropSeed.getItem() instanceof net.minecraft.item.ItemBlock) {
 							break;

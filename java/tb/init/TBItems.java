@@ -89,6 +89,7 @@ public class TBItems {
 		DummySteele.registerItem(glieoniaSeed, "glieoniaSeed", core);
 		DummySteele.registerItem(rosehipSyrup, "rosehipSyrup", core);
 		DummySteele.registerItem(tobaccoSeeds, "tobaccoSeeds", core);
+		DummySteele.registerItem(multiTobaccoSeeds, "multiTobaccoSeeds", core);
 		DummySteele.registerItem(mortar, "mortar", core);
 		DummySteele.registerItem(tobacco, "tobaccoPowder", core);
 		DummySteele.registerItem(greatwoodPipe, "greatwoodPipe", core);
@@ -191,6 +192,7 @@ public class TBItems {
 	public static Item glieoniaSeed = (new ItemKnoseSeeds(TBBlocks.glieonia, (Block)Blocks.grass)).setUnlocalizedName("glieoniaSeed").setTextureName("thaumicbases:glieonia_seed");
 	public static Item rosehipSyrup = (new ItemRosehipSyrup()).setUnlocalizedName("rosehipSyrup").setTextureName("thaumicbases:rosehip_syrup").setMaxStackSize(16);
 	public static Item tobaccoSeeds = (new ItemSeeds(TBBlocks.tobacco, Blocks.farmland)).setUnlocalizedName("tobaccoSeeds").setTextureName("thaumicbases:tobacco_seeds");
+	public static Item multiTobaccoSeeds = (new ItemSeeds(TBBlocks.multiTobacco, Blocks.farmland)).setUnlocalizedName("multiTobaccoSeeds").setTextureName("thaumicbases:multi_tobacco_seeds");
 	public static Item mortar = (new ItemMortarAndPestle()).setUnlocalizedName("mortar").setTextureName("thaumicbases:mortar");
 	public static Item tobacco = (new TBTobacco()).setUnlocalizedName("tobacco");
 	public static Item greatwoodPipe = (new ItemSmokingPipe(0)).setUnlocalizedName("greatwoodPipe").setTextureName("thaumicbases:smokingPipe");

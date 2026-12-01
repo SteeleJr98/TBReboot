@@ -91,6 +91,7 @@ public class TBBlocks {
 		DummySteele.registerBlock(glieonia, "glieonia", core, ItemBlock.class);
 		DummySteele.registerBlock(briar, "briar", core, ItemBlock.class);
 		DummySteele.registerBlock(tobacco, "tobacco", core, ItemBlock.class);
+		DummySteele.registerBlock(multiTobacco, "multiTobacco", core, ItemBlock.class);
 		DummySteele.registerBlock(voidPlant, "voidPlant", core, ItemBlock.class);
 		DummySteele.registerBlock(spike, "spike", core, ItemBlockSpike.class);
 		DummySteele.registerBlock(overchanter, "overchanter", core, ItemBlock.class);
@@ -186,6 +187,7 @@ public class TBBlocks {
 	public static Block glieonia = (new BlockTBPlant(4, 12, false)).setBlockName("glieonia").setBlockTextureName("thaumicbases:glieonia/");
 	public static Block briar = (new BlockBriar(8, 4)).setBlockName("briar").setBlockTextureName("thaumicbases:briar/").setStepSound(Block.soundTypeGrass);
 	public static Block tobacco = (new BlockTBPlant(8, 16, true)).setBlockName("tobacco").setBlockTextureName("thaumicbases:tobacco/");
+	public static Block multiTobacco = (new BlockTBPlant(8, TBCore.isDev ? 2 : 64, true)).setBlockName("multiTobacco").setBlockTextureName("thaumicbases:multiTobacco/");
 	public static Block voidPlant = (new BlockTBPlant(4, 32, true)).setBlockName("voidPlant").setBlockTextureName("thaumicbases:voidPlant/");
 	public static Block spike = (new BlockSpike()).setBlockName("spike").setHardness(3.0F).setResistance(3.0F).setStepSound(Block.soundTypeMetal);
 	public static Block overchanter = (new BlockOverchanter()).setBlockName("overchanter").setHardness(5.0F).setResistance(5.0F);
