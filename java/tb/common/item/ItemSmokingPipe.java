@@ -6,8 +6,9 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
-
+import net.minecraftforge.common.MinecraftForge;
 import tb.api.ITobacco;
+import tb.common.event.PlayerSmokeEvent;
 
 
 public class ItemSmokingPipe extends Item {
@@ -93,6 +94,8 @@ public class ItemSmokingPipe extends Item {
 			if (!player.capabilities.isCreativeMode) {
 				getTobacco(player, true);
 			}
+			PlayerSmokeEvent event = new PlayerSmokeEvent(player, tobacco.getItemDamage());
+			MinecraftForge.EVENT_BUS.post(event);
 
 		}
 		Vec3 look = player.getLookVec();
