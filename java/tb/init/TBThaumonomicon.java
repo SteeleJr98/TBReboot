@@ -18,6 +18,7 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 import tb.api.RevolverUpgrade;
 import tb.common.item.TBResource;
+import tb.common.item.TBTobacco;
 import tb.utils.DummySteele;
 import tb.utils.RevolverInfusionRecipe;
 import tb.utils.TBConfig;
@@ -2168,6 +2169,7 @@ public class TBThaumonomicon {
 
 			InfusionRecipe eldritchTobacoRec = new InfusionRecipe("TB.Tobacco.Eldritch", new ItemStack(TBItems.tobacco, 1, 1), 1, (new AspectList()).add(Aspect.ELDRITCH, 4).add(Aspect.DEATH, 1), new ItemStack(TBItems.tobacco, 1, 0), new ItemStack[] { new ItemStack(Items.ender_eye, 1, 0), new ItemStack(Items.arrow, 1, 0) });
 
+			InfusionRecipe multiTobaccoRec = new InfusionRecipe("TB.Tobacco.Multi", new ItemStack(TBItems.multiTobaccoSeeds, 1, 0), 5, (new AspectList().add(Aspect.WEATHER, 16).add(Aspect.PLANT, 8).add(Aspect.EXCHANGE, 4).add(Aspect.AURA, 16).add(Aspect.CROP, 8)), new ItemStack(TBItems.tobaccoSeeds), new ItemStack[] { (new ItemStack(TBItems.tobacco, 1, 1)), new ItemStack(TBItems.tobacco, 1, 2), new ItemStack(TBItems.tobacco, 1, 3), new ItemStack(TBItems.tobacco, 1, 4), new ItemStack(TBItems.tobacco, 1, 5), new ItemStack(TBItems.tobacco, 1, 6), new ItemStack(TBItems.tobacco, 1, 7), new ItemStack(TBItems.tobacco, 1, 8), new ItemStack(TBItems.tobacco, 1, 9), new ItemStack(TBItems.tobacco, 1, 10) });
 
 
 
@@ -2198,7 +2200,10 @@ public class TBThaumonomicon {
 			CrucibleRecipe wisdomTobaccoRec = new CrucibleRecipe("TB.Tobacco.Wisdom", new ItemStack(TBItems.tobacco, 1, 4), new ItemStack(TBItems.tobacco, 1, 0), (new AspectList()).add(Aspect.MIND, 4).add(Aspect.AIR, 4));
 			CrucibleRecipe taintTobaccoRec = new CrucibleRecipe("TB.Tobacco.Tainted", new ItemStack(TBItems.tobacco, 1, 7), new ItemStack(TBItems.tobacco, 1, 0), (new AspectList()).add(Aspect.TAINT, 4).add(Aspect.MIND, 4));
 			ShapelessArcaneRecipe sanityTobaccoRec = new ShapelessArcaneRecipe("TB.Tobacco.Sanity", new ItemStack(TBItems.tobacco, 1, 6), (new AspectList()).add(Aspect.ORDER, 10).add(Aspect.AIR, 10).add(Aspect.ENTROPY, 10), new Object[] { new ItemStack(TBItems.tobacco, 1, 0) });
-
+			CrucibleRecipe funnyTobaccoRec = new CrucibleRecipe("TB.Tobacco.Funny", new ItemStack(TBItems.tobacco, 1, 10), new ItemStack(TBItems.tobacco, 1, 0), (new AspectList()).add(Aspect.AURA, 8).add(Aspect.MIND, 8).add(Aspect.ORDER, 8).add(Aspect.HEAL, 8));
+			
+			
+			
 			(new ResearchItem("TB.Tobacco", "THAUMICBASES", (new AspectList()).add(Aspect.CROP, 4).add(Aspect.HARVEST, 4).add(Aspect.MAN, 4).add(Aspect.MIND, 4), 1, -13, 3, new ItemStack(TBItems.greatwoodPipe, 1, 0)))
 			.setParents(new String[] { "TB.Plax"
 			}).setConcealed()
@@ -2213,7 +2218,11 @@ public class TBThaumonomicon {
 			}).registerResearchItem();
 
 
-
+			(new ResearchItem("TB.Tobacco.Multi", "THAUMICBASES", (new AspectList()).add(Aspect.CROP, 1).add(Aspect.EXCHANGE, 1).add(Aspect.MAGIC, 1).add(Aspect.PLANT, 1).add(Aspect.HARVEST, 1).add(Aspect.POISON, 1).add(Aspect.VOID, 1), 7, -13, 3, new ItemStack(TBItems.multiTobaccoSeeds)))
+			.setPages(new ResearchPage[] {new ResearchPage("tb.rec.multiTobacco.page.0"), new ResearchPage(multiTobaccoRec)})
+			.setParents(new String[] {"TB.Tobacco.Eldritch", "TB.Tobacco.Wispy", "TB.Tobacco.Angry", "TB.Tobacco.Mining", "TB.Tobacco.Wisdom", "TB.Tobacco.Tainted", "TB.Tobacco.Saturating", "TB.Tobacco.Sanity", "TB.Tobacco.Homeward", "TB.Tobacco.Funny", "TB.SilverwoodPipe"})
+			.setConcealed()
+			.registerResearchItem();
 
 			(new ResearchItem("TB.Tobacco.Homeward", "THAUMICBASES", (new AspectList()).add(Aspect.CLOTH, 1).add(Aspect.LIFE, 1).add(Aspect.ORDER, 1).add(Aspect.TRAVEL, 1), 3, -15, 1, new ItemStack(TBItems.tobacco, 1, 9)))
 			.setParents(new String[] { "TB.Tobacco", "TB.INFUSION"}).setComplexity(0).setPages(new ResearchPage[] {
@@ -2221,8 +2230,14 @@ public class TBThaumonomicon {
 			}).registerResearchItem();
 
 
-
-
+			(new ResearchItem("TB.Tobacco.Funny", "THAUMICBASES", (new AspectList()).add(Aspect.HEAL, 1).add(Aspect.CROP, 1), 4, -16, 0, new ItemStack(TBItems.tobacco, 1, 10)))
+			.setSecondary()
+			.setConcealed()
+			.setParents(new String[] {"TB.Tobacco", "TB.Tobacco.Sanity", "BATHSALTS"})
+			.setPages(new ResearchPage[] {
+					new ResearchPage("tb.rec.funnyTobacco.page.0"), new ResearchPage(funnyTobaccoRec)
+			})
+			.registerResearchItem();
 
 			(new ResearchItem("TB.Tobacco.Eldritch", "THAUMICBASES", (new AspectList()).add(Aspect.DEATH, 4).add(Aspect.ELDRITCH, 4), 1, -16, 0, new ItemStack(TBItems.tobacco, 1, 1)))
 			.setParents(new String[] { "TB.Tobacco", "TB.INFUSION"
@@ -2314,6 +2329,7 @@ public class TBThaumonomicon {
 			ThaumcraftApi.addWarpToResearch("TB.CorruptedPipe", 3);
 
 			ThaumcraftApi.getCraftingRecipes().add(tobaccoSeedRec);
+			ThaumcraftApi.getCraftingRecipes().add(multiTobaccoRec);
 			ThaumcraftApi.getCraftingRecipes().add(pestleRecipe);
 			ThaumcraftApi.getCraftingRecipes().add(pipeRecipe);
 			ThaumcraftApi.getCraftingRecipes().add(genTobaccoRec);
@@ -2327,6 +2343,7 @@ public class TBThaumonomicon {
 			ThaumcraftApi.getCraftingRecipes().add(saturatingTobaccoRecM);
 			ThaumcraftApi.getCraftingRecipes().add(sanityTobaccoRec);
 			ThaumcraftApi.getCraftingRecipes().add(homewardTobaccoRec);
+			ThaumcraftApi.getCraftingRecipes().add(funnyTobaccoRec);
 			ThaumcraftApi.getCraftingRecipes().add(silverwoodPipeRec);
 			ThaumcraftApi.getCraftingRecipes().add(pouchRecipe);
 			

@@ -10,6 +10,7 @@ import java.util.List;
 
 import org.apache.logging.log4j.Level;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
@@ -50,8 +51,17 @@ public class TBTobacco extends Item implements ITobacco {
 		this.setMaxStackSize(64);
 		//this.maxStackSize = getDamage(new ItemStack(this)) == 9 ? 1 : 2;
 	}
+	
+	@Override
+	public void onUpdate(ItemStack stack, World world, Entity entity, int invSlot, boolean holdingItem) {
+		if (!world.isRemote) {
+			if (stack.getItemDamage() == 99) {
+				stack.setItemDamage(world.rand.nextInt(names.length));
+			}
+		}
+	}
 
-	public static final String[] names = new String[] { "tobacco_pile", "tobacco_eldritch", "tobacco_fighting", "tobacco_hunger", "tobacco_knowledge", "tobacco_mining", "tobacco_sanity", "tobacco_tainted", "tobacco_wispy", "tobacco_homeward"};
+	public static final String[] names = new String[] { "tobacco_pile", "tobacco_eldritch", "tobacco_fighting", "tobacco_hunger", "tobacco_knowledge", "tobacco_mining", "tobacco_sanity", "tobacco_tainted", "tobacco_wispy", "tobacco_homeward", "tobacco_funny"};
 	private static final int maxAspect = TBConfig.wisdomMaxAspect;
 
 
@@ -287,12 +297,12 @@ public class TBTobacco extends Item implements ITobacco {
 								int randY = TBUtils.getTopBlock(smoker.worldObj, randX, randZ) + 2;
 								spawnCoords = new ChunkCoordinates(randX, randY, randZ);
 								//smoker.addChatMessage(new ChatComponentText("Tryint to warp to: " + randX + " " + randY + " " + randZ));
-								for (int i = 0; i < smoker.inventory.getSizeInventory(); i++) {
-									ItemStack tempStack = smoker.inventory.getStackInSlot(i);
-									if (tempStack != null && tempStack.getItem() != null && tempStack.getItem() instanceof ITobacco && tempStack.getItem().getDamage(tempStack) == 9) {
-										smoker.inventory.setInventorySlotContents(i, null);
-									}
-								}
+//								for (int i = 0; i < smoker.inventory.getSizeInventory(); i++) {
+//									ItemStack tempStack = smoker.inventory.getStackInSlot(i);
+//									if (tempStack != null && tempStack.getItem() != null && tempStack.getItem() instanceof ITobacco && tempStack.getItem().getDamage(tempStack) == 9) {
+//										smoker.inventory.setInventorySlotContents(i, null);
+//									}
+//								}
 								if (randY <= 1) {
 									smoker.addChatMessage(new ChatComponentText(StatCollector.translateToLocal("tb.txt.warprandlucky")));
 									break;
@@ -324,9 +334,15 @@ public class TBTobacco extends Item implements ITobacco {
 
 			break;
 
-
-
-		} 
+		case 10://funny
+			//System.out.print("In both ends");
+			TBNetworkManager.updateClientShader(smoker, 1);
+			smoker.addPotionEffect(new PotionEffect(Config.potionWarpWardID, TBConfig.funnyEffectLength * 60 * 20, 0, false));
+			smoker.addPotionEffect(new PotionEffect(Potion.hunger.id, (TBConfig.funnyEffectLength * 60 * 20)/10, 0, false));
+			//smoker.playSound("thaumcraft:heartbeat", 0.5F, 1.0F);
+			//smoker.addChatMessage(new ChatComponentText(StatCollector.translateToLocal("tb.txt.funnySmoke")));
+			
+		}
 	}
 
 
@@ -335,6 +351,7 @@ public class TBTobacco extends Item implements ITobacco {
 
 	@SideOnly(Side.CLIENT)
 	public IIcon getIconFromDamage(int meta) {
+		if (meta > icons.length) {return icons[0];}
 		return icons[meta];
 	}
 
@@ -345,6 +362,9 @@ public class TBTobacco extends Item implements ITobacco {
 
 
 	public String getUnlocalizedName(ItemStack is) {
+		if (is.getItemDamage() > names.length) {
+			return super.getUnlocalizedName(is) + "." + "dummy_tobacco";
+		}
 		return super.getUnlocalizedName(is) + "." + names[is.getItemDamage()].replace('/', '.');
 	}
 
@@ -362,6 +382,7 @@ public class TBTobacco extends Item implements ITobacco {
 		for (int i = 0; i < names.length; i++) {
 			lst.add(new ItemStack(itm, 1, i));
 		}
+		lst.add(new ItemStack(itm, 1, 99));
 	}
 
 

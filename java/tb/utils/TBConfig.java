@@ -76,6 +76,11 @@ public class TBConfig {
 		collectorAmount = cfg.getInt("collectorAmmount", "General", 4, 1, 8, "Amount Cascade Collector adds per strike");
 		collectorDist = cfg.getInt("collectorDist", "General", 16, 2, 64, "How close, in blocks, a collector needs to be to activate");
 		
+		funnyEnableShader = cfg.getBoolean("tobaccoEnableShader", "TobaccoEffects", true, "Show shader when consuming specific types of tobacco. Disable this if vanilla shaders conflict with other shaders");
+		funnyShaderLength = cfg.getInt("tobaccoShaderLength", "TobaccoEffects", 45, 0, 300, "How long, in seconds, to show the shader when consuming specific types of tobacco");
+		funnyEffectLength = cfg.getInt("tobaccoEffectLength", "TobaccoEffects", 25, 1, 27, "Duration, in minutes, a potion effect is applied when consuming specific types of tobacco");
+		
+		
 		if (cfg.hasChanged()) {
 			cfg.save();
 		}
@@ -126,6 +131,10 @@ public class TBConfig {
 	public static int collectorAmount;
 	public static int collectorDist;
 	public static int stringDropChance;
+	
+	public static boolean funnyEnableShader;
+	public static int funnyShaderLength;
+	public static int funnyEffectLength;
 
 	public static Configuration getConfiguration() {
 		return cfg;

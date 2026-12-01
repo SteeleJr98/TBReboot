@@ -30,6 +30,7 @@ import net.minecraft.entity.DataWatcher;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.effect.EntityLightningBolt;
 import net.minecraft.entity.item.EntityEnderPearl;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.monster.EntityZombie;
@@ -76,6 +77,7 @@ import tb.common.item.ItemCascadeDispel;
 import tb.common.item.ItemDebugStick;
 import tb.common.item.ItemThauminiteArmor;
 import tb.common.item.ItemVoidCompass;
+import tb.common.item.TBTobacco;
 import tb.common.tile.TileCascadeCollector;
 import tb.core.TBCore;
 import tb.handlers.DimesnionTickHandler;
@@ -370,6 +372,15 @@ public class TBEventHandler {
 					EntityUtils.makeChampion((EntityMob) event.target, false);
 				}
 				
+			}
+		}
+	}
+	
+	@SubscribeEvent
+	public void updateDummyTobacco(EntityJoinWorldEvent event) {
+		if (!event.world.isRemote) {
+			if (event.entity instanceof EntityItem && ((EntityItem)event.entity).getEntityItem().getItem() instanceof TBTobacco && ((EntityItem)event.entity).getEntityItem().getItemDamage() == 99) {
+				((EntityItem)event.entity).getEntityItem().setItemDamage(event.world.rand.nextInt(TBTobacco.names.length));
 			}
 		}
 	}
