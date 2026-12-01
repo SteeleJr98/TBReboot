@@ -17,8 +17,8 @@ public class GuiTobaccoPouch extends GuiContainer {
 	public GuiTobaccoPouch(InventoryPlayer playerInventory, World world, int x, int y, int z) {
 		super((Container) new ContainerTobaccoPouch(playerInventory, world, x, y, z));
 		this.blockedSlot = playerInventory.currentItem;
-		this.xSize = 175;
-		this.ySize = 232;
+		this.xSize = 176;
+		this.ySize = 233;
 	}
 
 

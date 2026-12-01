@@ -11,6 +11,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
 import tb.common.item.ItemTobaccoPouch;
+import tb.common.item.TBTobacco;
 
 public class ContainerTobaccoPouch extends Container {
 
@@ -33,12 +34,12 @@ public class ContainerTobaccoPouch extends Container {
 		this.blockedSlot = playerInventory.currentItem + 33;
 
 		
-		addSlotToContainer(new Slot(this.inv, 0, 62, 82));
-		addSlotToContainer(new Slot(this.inv, 1, 80, 82));
-		addSlotToContainer(new Slot(this.inv, 2, 98, 82));
-		addSlotToContainer(new Slot(this.inv, 3, 62, 100));
-		addSlotToContainer(new Slot(this.inv, 4, 80, 100));
-		addSlotToContainer(new Slot(this.inv, 5, 98, 100));
+		addSlotToContainer(new TobaccoSlot(this.inv, 0, 62, 82));
+		addSlotToContainer(new TobaccoSlot(this.inv, 1, 80, 82));
+		addSlotToContainer(new TobaccoSlot(this.inv, 2, 98, 82));
+		addSlotToContainer(new TobaccoSlot(this.inv, 3, 62, 100));
+		addSlotToContainer(new TobaccoSlot(this.inv, 4, 80, 100));
+		addSlotToContainer(new TobaccoSlot(this.inv, 5, 98, 100));
 		
 		int i;
 		for (i = 0; i < 3; i++) {
@@ -68,16 +69,16 @@ public class ContainerTobaccoPouch extends Container {
 		
 	}
 	
-	public ItemStack slotClick(int par1, int par2, int par3, EntityPlayer par4EntityPlayer) {
-		if (par1 == this.blockedSlot) {
-			return null;
-		}
-		InventoryPlayer inventoryplayer = par4EntityPlayer.inventory;
-		if (par1 != 0 || this.inv.isItemValidForSlot(par1, inventoryplayer.getItemStack()) || (par1 == 0 && inventoryplayer.getItemStack() == null)) {
-			return super.slotClick(par1, par2, par3, par4EntityPlayer);
-		}
-		return null;
-	}
+//	public ItemStack slotClick(int par1, int par2, int par3, EntityPlayer par4EntityPlayer) {
+//		if (par1 == this.blockedSlot) {
+//			return null;
+//		}
+//		InventoryPlayer inventoryplayer = par4EntityPlayer.inventory;
+//		if (par1 != 0 || this.inv.isItemValidForSlot(par1, inventoryplayer.getItemStack()) || (par1 == 0 && inventoryplayer.getItemStack() == null)) {
+//			return super.slotClick(par1, par2, par3, par4EntityPlayer);
+//		}
+//		return null;
+//	}
 	
 	public void onContainerClosed(EntityPlayer player) {
 		if (!this.worldObj.isRemote) {
@@ -107,113 +108,224 @@ public class ContainerTobaccoPouch extends Container {
 	}
 	
 	
-	public ItemStack transferStackInSlot(EntityPlayer par1EntityPlayer, int slot) {
-		if (slot == this.blockedSlot) {
+	public ItemStack transferStackInSlot(EntityPlayer player, int index) {
+		if (index == this.blockedSlot) {
 			return null;
 		}
 		ItemStack stack = null;
-		Slot slotObject = (Slot) this.inventorySlots.get(slot);
-
-		if (slotObject != null && slotObject.getHasStack()) {
-
-			ItemStack stackInSlot = slotObject.getStack();
-			stack = stackInSlot.copy();
-
-			if (slot < 6) {
-
-				if (!this.inv.isItemValidForSlot(slot, stackInSlot) || !mergeItemStack(stackInSlot, 6, this.inventorySlots.size(), true, 64)) {
+		Slot slot = (Slot) this.inventorySlots.get(index);
+		
+		if (slot != null && slot.getHasStack()) {
+			ItemStack stackCopy = slot.getStack();
+			stack = stackCopy.copy();
+			
+			if (index < this.inv.getSizeInventory()) {
+				if (!this.mergeItemStack(stackCopy, this.inv.getSizeInventory(), this.inventorySlots.size(), true)) {
 					return null;
 				}
 			}
-			else if (!this.inv.isItemValidForSlot(slot, stackInSlot) || !mergeItemStack(stackInSlot, 0, 6, false, 16)) {
-				return null;
-			} 
-			if (stackInSlot.stackSize == 0) {
-				slotObject.putStack(null);
+			else {
+				if (!this.mergeItemStack(stackCopy, 0, this.inv.getSizeInventory(), false)) {
+					return null;
+				}
+			}
+			
+			if (stackCopy.stackSize == 0) {
+				slot.putStack((ItemStack)null);
 			}
 			else {
-				slotObject.onSlotChanged();
-			} 
-		} 
+				slot.onSlotChanged();
+			}
+			
+			if (stackCopy.stackSize == stack.stackSize) {
+				return null;
+			}
+			
+			slot.onPickupFromSlot(player, stackCopy);
+			
+		}
+		
 		return stack;
 	}
 	
-	protected boolean mergeItemStack(ItemStack par1ItemStack, int par2, int par3, boolean par4, int limit) {
-		boolean var5 = false;
-		int var6 = par2;
+//	public ItemStack transferStackInSlot(EntityPlayer par1EntityPlayer, int slot) {
+//		if (slot == this.blockedSlot) {
+//			return null;
+//		}
+//		ItemStack stack = null;
+//		Slot slotObject = (Slot) this.inventorySlots.get(slot);
+//
+//		if (slotObject != null && slotObject.getHasStack()) {
+//
+//			ItemStack stackInSlot = slotObject.getStack();
+//			stack = stackInSlot.copy();
+//
+//			if (slot < 6) {
+//
+//				if (!this.inv.isItemValidForSlot(slot, stackInSlot) || !mergeItemStack(stackInSlot, 6, this.inventorySlots.size(), true)) {
+//					return null;
+//				}
+//			}
+//			else if (!this.inv.isItemValidForSlot(slot, stackInSlot) || !mergeItemStack(stackInSlot, 0, 6, false)) {
+//				return null;
+//			} 
+//			if (stackInSlot.stackSize == 0) {
+//				slotObject.putStack(null);
+//			}
+//			else {
+//				slotObject.onSlotChanged();
+//			}
+//			if (stackInSlot.stackSize == stack.stackSize) {
+//				return null;
+//			}
+//		} 
+//		return stack;
+//	}
+	
+	
+	@Override
+	protected boolean mergeItemStack(ItemStack stack, int startIndex, int endIndex, boolean reverseDirection) {
+	    boolean flag = false;
+	    int k = reverseDirection ? endIndex - 1 : startIndex;
 
-		if (par4) {
-			var6 = par3 - 1;
-		}
+	    if (stack.isStackable()) {
+	        while (stack.stackSize > 0 && (!reverseDirection && k < endIndex || reverseDirection && k >= startIndex)) {
+	            Slot slot = (Slot) this.inventorySlots.get(k);
+	            ItemStack itemstack1 = slot.getStack();
+	            // Respect the slot's stack limit alongside the item's max stack size
+	            int maxLimit = Math.min(stack.getMaxStackSize(), slot.getSlotStackLimit());
 
-		if (par1ItemStack.isStackable()) {
-			while (par1ItemStack.stackSize > 0 && ((!par4 && var6 < par3) || (par4 && var6 >= par2))) {
+	            if (itemstack1 != null && itemstack1.getItem() == stack.getItem() 
+	                && (!stack.getHasSubtypes() || stack.getItemDamage() == itemstack1.getItemDamage()) 
+	                && ItemStack.areItemStackTagsEqual(stack, itemstack1)) {
+	                
+	                int l = itemstack1.stackSize + stack.stackSize;
+	                if (l <= maxLimit) {
+	                    stack.stackSize = 0;
+	                    itemstack1.stackSize = l;
+	                    slot.onSlotChanged();
+	                    flag = true;
+	                } else if (itemstack1.stackSize < maxLimit) {
+	                    stack.stackSize -= maxLimit - itemstack1.stackSize;
+	                    itemstack1.stackSize = maxLimit;
+	                    slot.onSlotChanged();
+	                    flag = true;
+	                }
+	            }
+	            k += reverseDirection ? -1 : 1;
+	        }
+	    }
 
-				Slot var7 = (Slot) this.inventorySlots.get(var6);
-				ItemStack var8 = var7.getStack();
+	    if (stack.stackSize > 0) {
+	        k = reverseDirection ? endIndex - 1 : startIndex;
+	        while (!reverseDirection && k < endIndex || reverseDirection && k >= startIndex) {
+	            Slot slot = (Slot) this.inventorySlots.get(k);
+	            ItemStack itemstack1 = slot.getStack();
+	            int maxLimit = Math.min(stack.getMaxStackSize(), slot.getSlotStackLimit());
 
-				if (var8 != null && var8.getItem() == par1ItemStack.getItem() && (!par1ItemStack.getHasSubtypes() || par1ItemStack.getItemDamage() == var8.getItemDamage()) && ItemStack.areItemStackTagsEqual(par1ItemStack, var8)) {
+	            if (itemstack1 == null && slot.isItemValid(stack)) {
+	                if (stack.stackSize <= maxLimit) {
+	                    slot.putStack(stack.copy());
+	                    slot.onSlotChanged();
+	                    stack.stackSize = 0;
+	                    flag = true;
+	                    break;
+	                } else {
+	                    ItemStack splitStack = stack.splitStack(maxLimit);
+	                    slot.putStack(splitStack);
+	                    slot.onSlotChanged();
+	                    flag = true;
+	                }
+	            }
+	            k += reverseDirection ? -1 : 1;
+	        }
+	    }
 
-					int var9 = var8.stackSize + par1ItemStack.stackSize;
-
-					if (var9 <= Math.min(par1ItemStack.getMaxStackSize(), limit)) {
-
-						par1ItemStack.stackSize = 0;
-						var8.stackSize = var9;
-						var7.onSlotChanged();
-						var5 = true;
-					}
-					else if (var8.stackSize < Math.min(par1ItemStack.getMaxStackSize(), limit)) {
-
-						par1ItemStack.stackSize -= Math.min(par1ItemStack.getMaxStackSize(), limit) - var8.stackSize;
-						var8.stackSize = Math.min(par1ItemStack.getMaxStackSize(), limit);
-						var7.onSlotChanged();
-						var5 = true;
-					} 
-				} 
-				if (par4) {
-
-					var6--;
-
-					continue;
-				} 
-				var6++;
-			} 
-		}
-
-
-		if (par1ItemStack.stackSize > 0) {
-
-			if (par4) {
-				var6 = par3 - 1;
-			}
-			else {
-				var6 = par2;
-			} 
-			while ((!par4 && var6 < par3) || (par4 && var6 >= par2)) {
-
-				Slot var7 = (Slot) this.inventorySlots.get(var6);
-				ItemStack var8 = var7.getStack();
-
-				if (var8 == null) {
-
-					ItemStack res = par1ItemStack.copy();
-					res.stackSize = Math.min(res.stackSize, limit);
-					var7.putStack(res);
-					var7.onSlotChanged();
-					par1ItemStack.stackSize -= res.stackSize;
-					var5 = true;
-
-					break;
-				} 
-				if (par4) {
-					var6--; continue;
-				} 
-				var6++;
-			} 
-		} 
-		return var5;
+	    return flag;
 	}
+	
+//	@Override
+//	protected boolean mergeItemStack(ItemStack stack, int start, int end, boolean reverse) {
+//		boolean flag
+//	}
+	
+	
+//	protected boolean mergeItemStack(ItemStack par1ItemStack, int par2, int par3, boolean par4, int limit) {
+//		boolean var5 = false;
+//		int var6 = par2;
+//
+//		if (par4) {
+//			var6 = par3 - 1;
+//		}
+//
+//		if (par1ItemStack.isStackable()) {
+//			while (par1ItemStack.stackSize > 0 && ((!par4 && var6 < par3) || (par4 && var6 >= par2))) {
+//
+//				Slot var7 = (Slot) this.inventorySlots.get(var6);
+//				ItemStack var8 = var7.getStack();
+//
+//				if (var8 != null && var8.getItem() == par1ItemStack.getItem() && (!par1ItemStack.getHasSubtypes() || par1ItemStack.getItemDamage() == var8.getItemDamage()) && ItemStack.areItemStackTagsEqual(par1ItemStack, var8)) {
+//
+//					int var9 = var8.stackSize + par1ItemStack.stackSize;
+//
+//					if (var9 <= Math.min(par1ItemStack.getMaxStackSize(), limit)) {
+//
+//						par1ItemStack.stackSize = 0;
+//						var8.stackSize = var9;
+//						var7.onSlotChanged();
+//						var5 = true;
+//					}
+//					else if (var8.stackSize < Math.min(par1ItemStack.getMaxStackSize(), limit)) {
+//
+//						par1ItemStack.stackSize -= Math.min(par1ItemStack.getMaxStackSize(), limit) - var8.stackSize;
+//						var8.stackSize = Math.min(par1ItemStack.getMaxStackSize(), limit);
+//						var7.onSlotChanged();
+//						var5 = true;
+//					} 
+//				} 
+//				if (par4) {
+//
+//					var6--;
+//
+//					continue;
+//				} 
+//				var6++;
+//			} 
+//		}
+//
+//
+//		if (par1ItemStack.stackSize > 0) {
+//
+//			if (par4) {
+//				var6 = par3 - 1;
+//			}
+//			else {
+//				var6 = par2;
+//			} 
+//			while ((!par4 && var6 < par3) || (par4 && var6 >= par2)) {
+//
+//				Slot var7 = (Slot) this.inventorySlots.get(var6);
+//				ItemStack var8 = var7.getStack();
+//
+//				if (var8 == null) {
+//
+//					ItemStack res = par1ItemStack.copy();
+//					res.stackSize = Math.min(res.stackSize, limit);
+//					var7.putStack(res);
+//					var7.onSlotChanged();
+//					par1ItemStack.stackSize -= res.stackSize;
+//					var5 = true;
+//
+//					break;
+//				} 
+//				if (par4) {
+//					var6--; continue;
+//				} 
+//				var6++;
+//			} 
+//		} 
+//		return var5;
+//	}
 	
 	@Override
 	public boolean canInteractWith(EntityPlayer player) {
@@ -225,7 +337,34 @@ public class ContainerTobaccoPouch extends Container {
 			super.putStackInSlot(slot, stk);
 		}
 	}
+	
+	@Override
+	public ItemStack slotClick(int a, int b, int c, EntityPlayer player) {
+		if (a == this.blockedSlot) {
+			return null;
+		}
+		else {
+			return super.slotClick(a, b, c, player);
+		}
+	}
 
+	private class TobaccoSlot extends Slot {
+
+		public TobaccoSlot(IInventory inv, int id, int x, int y) {
+			super(inv, id, x, y);
+		}
+		
+		@Override
+		public boolean isItemValid(ItemStack stack) {
+			return (stack != null && stack.getItem() instanceof TBTobacco);
+		}
+		
+		@Override
+		public int getSlotStackLimit() {
+			return this.inventory.getInventoryStackLimit();
+		}
+		
+	}
 
 
 }

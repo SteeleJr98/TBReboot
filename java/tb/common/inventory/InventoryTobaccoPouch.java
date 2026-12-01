@@ -62,7 +62,7 @@ public class InventoryTobaccoPouch implements IInventory {
 	@Override
 	public void setInventorySlotContents(int slot, ItemStack stack) {
 		this.inventory[slot] = stack;
-		this.pouchContainer.onCraftMatrixChanged(this);
+		//this.pouchContainer.onCraftMatrixChanged(this);
 	}
 
 	@Override
