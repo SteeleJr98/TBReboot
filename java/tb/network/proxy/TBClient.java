@@ -15,6 +15,7 @@ import net.minecraft.client.particle.EntityFX;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.client.shader.ShaderGroup;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
@@ -63,6 +64,7 @@ import tb.handlers.KeyHandler;
 import tb.init.TBBlocks;
 import tb.init.TBItems;
 import tb.utils.DummySteeleTempGui;
+import tb.utils.TBConfig;
 import tb.utils.TBUtils;
 import thaumcraft.client.fx.ParticleEngine;
 import thaumcraft.client.fx.bolt.FXLightningBolt;
@@ -186,6 +188,30 @@ public class TBClient extends TBServer {
 	public World clientWorld() {
 		return (World)(Minecraft.getMinecraft()).theWorld;
 	}
+	
+	public static void doClientEffects(int effect) {
+		switch (effect) {
+		case 0:
+			Minecraft.getMinecraft().entityRenderer.deactivateShader();
+			break;
+		case 1:
+			Minecraft.getMinecraft().thePlayer.playSound("thaumcraft:heartbeat", 0.5F, 1.0F);
+			if (TBConfig.funnyEnableShader) {
+				if (Minecraft.getMinecraft().entityRenderer.getShaderGroup() == null) {
+					Minecraft.getMinecraft().entityRenderer.activateNextShader();
+				}
+				while (!Minecraft.getMinecraft().entityRenderer.getShaderGroup().getShaderGroupName().equals("minecraft:shaders/post/phosphor.json")) {
+					Minecraft.getMinecraft().entityRenderer.activateNextShader();
+				}
+			}
+			break;
+		}
+	}
+	
+	public static String getClientShaderName() {
+		return Minecraft.getMinecraft().entityRenderer.getShaderGroup() != null ? Minecraft.getMinecraft().entityRenderer.getShaderGroup().getShaderGroupName() : "";
+	}
+	
 }
 
 
