@@ -61,7 +61,7 @@ import tb.utils.commands.TBCommands;
 public class TBCore {
 	
 	public static final String modid = "thaumicbases";
-	public static final String version = "2.4.7";
+	public static final String version = "2.4.8";
 	public static final String name = "Thaumic Bases Reboot";
 	public static final String serverProxy = "tb.network.proxy.TBServer";
 	public static final String clientProxy = "tb.network.proxy.TBClient";
