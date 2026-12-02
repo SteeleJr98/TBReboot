@@ -52,14 +52,14 @@ public class TBTobacco extends Item implements ITobacco {
 		//this.maxStackSize = getDamage(new ItemStack(this)) == 9 ? 1 : 2;
 	}
 	
-	@Override
-	public void onUpdate(ItemStack stack, World world, Entity entity, int invSlot, boolean holdingItem) {
-		if (!world.isRemote) {
-			if (stack.getItemDamage() == 99) {
-				stack.setItemDamage(world.rand.nextInt(names.length));
-			}
-		}
-	}
+//	@Override
+//	public void onUpdate(ItemStack stack, World world, Entity entity, int invSlot, boolean holdingItem) {
+//		if (!world.isRemote) {
+//			if (stack.getItemDamage() == 99) {
+//				stack.setItemDamage(world.rand.nextInt(names.length));
+//			}
+//		}
+//	}
 
 	public static final String[] names = new String[] { "tobacco_pile", "tobacco_eldritch", "tobacco_fighting", "tobacco_hunger", "tobacco_knowledge", "tobacco_mining", "tobacco_sanity", "tobacco_tainted", "tobacco_wispy", "tobacco_homeward", "tobacco_funny"};
 	private static final int maxAspect = TBConfig.wisdomMaxAspect;
@@ -351,7 +351,7 @@ public class TBTobacco extends Item implements ITobacco {
 
 	@SideOnly(Side.CLIENT)
 	public IIcon getIconFromDamage(int meta) {
-		if (meta > icons.length) {return icons[0];}
+		//if (meta > icons.length) {return icons[0];}
 		return icons[meta];
 	}
 
@@ -362,9 +362,9 @@ public class TBTobacco extends Item implements ITobacco {
 
 
 	public String getUnlocalizedName(ItemStack is) {
-		if (is.getItemDamage() > names.length) {
-			return super.getUnlocalizedName(is) + "." + "dummy_tobacco";
-		}
+//		if (is.getItemDamage() > names.length) {
+//			return super.getUnlocalizedName(is) + "." + "dummy_tobacco";
+//		}
 		return super.getUnlocalizedName(is) + "." + names[is.getItemDamage()].replace('/', '.');
 	}
 
@@ -382,7 +382,7 @@ public class TBTobacco extends Item implements ITobacco {
 		for (int i = 0; i < names.length; i++) {
 			lst.add(new ItemStack(itm, 1, i));
 		}
-		lst.add(new ItemStack(itm, 1, 99));
+		//lst.add(new ItemStack(itm, 1, 99));
 	}
 
 

@@ -27,6 +27,7 @@ import tb.common.block.BlockFlaxium;
 import tb.common.block.BlockHalfSlab;
 import tb.common.block.BlockKnose;
 import tb.common.block.BlockLucritePlant;
+import tb.common.block.BlockMultiTobacco;
 import tb.common.block.BlockNodeLinker;
 import tb.common.block.BlockNodeManipulator;
 import tb.common.block.BlockOverchanter;
@@ -187,7 +188,7 @@ public class TBBlocks {
 	public static Block glieonia = (new BlockTBPlant(4, 12, false)).setBlockName("glieonia").setBlockTextureName("thaumicbases:glieonia/");
 	public static Block briar = (new BlockBriar(8, 4)).setBlockName("briar").setBlockTextureName("thaumicbases:briar/").setStepSound(Block.soundTypeGrass);
 	public static Block tobacco = (new BlockTBPlant(8, 16, true)).setBlockName("tobacco").setBlockTextureName("thaumicbases:tobacco/");
-	public static Block multiTobacco = (new BlockTBPlant(8, TBCore.isDev ? 2 : 64, true)).setBlockName("multiTobacco").setBlockTextureName("thaumicbases:multiTobacco/");
+	public static Block multiTobacco = (new BlockMultiTobacco(8, TBCore.isDev ? 2 : 64, false)).setBlockName("multiTobacco").setBlockTextureName("thaumicbases:multiTobacco/");
 	public static Block voidPlant = (new BlockTBPlant(4, 32, true)).setBlockName("voidPlant").setBlockTextureName("thaumicbases:voidPlant/");
 	public static Block spike = (new BlockSpike()).setBlockName("spike").setHardness(3.0F).setResistance(3.0F).setStepSound(Block.soundTypeMetal);
 	public static Block overchanter = (new BlockOverchanter()).setBlockName("overchanter").setHardness(5.0F).setResistance(5.0F);

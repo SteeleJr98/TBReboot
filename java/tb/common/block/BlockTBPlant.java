@@ -245,7 +245,7 @@ public class BlockTBPlant extends BlockBush implements IGrowable {
 
 				if (world.rand.nextInt(this.growthStages) <= metadata) {
 					if (this.dropSeed != null) {
-						if (world.getBlock(x, y, z).getUnlocalizedName().equals(TBBlocks.multiTobacco.getUnlocalizedName())) {break;}
+						//if (world.getBlock(x, y, z).getUnlocalizedName().equals(TBBlocks.multiTobacco.getUnlocalizedName())) {break;}
 						ret.add(this.dropSeed.copy());
 						if (this.dropSeed.getItem() instanceof net.minecraft.item.ItemBlock) {
 							break;

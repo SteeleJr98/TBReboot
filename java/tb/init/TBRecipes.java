@@ -129,7 +129,7 @@ public class TBRecipes {
 		((BlockTBPlant)BlockTBPlant.class.cast(TBBlocks.tobacco)).dropItem = new ItemStack(TBItems.resource, 1, 7);
 		((BlockTBPlant)BlockTBPlant.class.cast(TBBlocks.tobacco)).dropSeed = new ItemStack(TBItems.tobaccoSeeds, 1, 0);
 
-		((BlockTBPlant)BlockTBPlant.class.cast(TBBlocks.multiTobacco)).dropItem = new ItemStack(TBItems.tobacco, 1, 99);
+		((BlockTBPlant)BlockTBPlant.class.cast(TBBlocks.multiTobacco)).dropItem = new ItemStack(TBItems.tobacco, 1, 0);
 		((BlockTBPlant)BlockTBPlant.class.cast(TBBlocks.multiTobacco)).dropSeed = new ItemStack(TBItems.multiTobaccoSeeds, 1, 0);
 		
 		((BlockTBPlant)BlockTBPlant.class.cast(TBBlocks.voidPlant)).dropItem = new ItemStack(ConfigItems.itemResource, 1, 17);

@@ -376,14 +376,14 @@ public class TBEventHandler {
 		}
 	}
 	
-	@SubscribeEvent
-	public void updateDummyTobacco(EntityJoinWorldEvent event) {
-		if (!event.world.isRemote) {
-			if (event.entity instanceof EntityItem && ((EntityItem)event.entity).getEntityItem().getItem() instanceof TBTobacco && ((EntityItem)event.entity).getEntityItem().getItemDamage() == 99) {
-				((EntityItem)event.entity).getEntityItem().setItemDamage(event.world.rand.nextInt(TBTobacco.names.length));
-			}
-		}
-	}
+//	@SubscribeEvent
+//	public void updateDummyTobacco(EntityJoinWorldEvent event) {
+//		if (!event.world.isRemote) {
+//			if (event.entity instanceof EntityItem && ((EntityItem)event.entity).getEntityItem().getItem() instanceof TBTobacco && ((EntityItem)event.entity).getEntityItem().getItemDamage() == 99) {
+//				((EntityItem)event.entity).getEntityItem().setItemDamage(event.world.rand.nextInt(TBTobacco.names.length));
+//			}
+//		}
+//	}
 	
 //	@SubscribeEvent
 //	public void lightningSpawnPortal(EntityJoinWorldEvent event) {

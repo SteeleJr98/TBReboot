@@ -36,6 +36,7 @@ import tb.common.item.ItemThauminitePickaxe;
 import tb.common.item.ItemThauminiteShears;
 import tb.common.item.ItemThauminiteShovel;
 import tb.common.item.ItemThauminiteSword;
+import tb.common.item.ItemTobaccoMultiSeeds;
 import tb.common.item.ItemTobaccoPouch;
 import tb.common.item.ItemVoidCompass;
 import tb.common.item.ItemVoidFlintAndSteel;
@@ -192,7 +193,7 @@ public class TBItems {
 	public static Item glieoniaSeed = (new ItemKnoseSeeds(TBBlocks.glieonia, (Block)Blocks.grass)).setUnlocalizedName("glieoniaSeed").setTextureName("thaumicbases:glieonia_seed");
 	public static Item rosehipSyrup = (new ItemRosehipSyrup()).setUnlocalizedName("rosehipSyrup").setTextureName("thaumicbases:rosehip_syrup").setMaxStackSize(16);
 	public static Item tobaccoSeeds = (new ItemSeeds(TBBlocks.tobacco, Blocks.farmland)).setUnlocalizedName("tobaccoSeeds").setTextureName("thaumicbases:tobacco_seeds");
-	public static Item multiTobaccoSeeds = (new ItemSeeds(TBBlocks.multiTobacco, Blocks.farmland)).setUnlocalizedName("multiTobaccoSeeds").setTextureName("thaumicbases:multi_tobacco_seeds");
+	public static Item multiTobaccoSeeds = (new ItemTobaccoMultiSeeds(TBBlocks.multiTobacco, TBBlocks.dustBlock)).setUnlocalizedName("multiTobaccoSeeds").setTextureName("thaumicbases:multi_tobacco_seeds");
 	public static Item mortar = (new ItemMortarAndPestle()).setUnlocalizedName("mortar").setTextureName("thaumicbases:mortar");
 	public static Item tobacco = (new TBTobacco()).setUnlocalizedName("tobacco");
 	public static Item greatwoodPipe = (new ItemSmokingPipe(0)).setUnlocalizedName("greatwoodPipe").setTextureName("thaumicbases:smokingPipe");
