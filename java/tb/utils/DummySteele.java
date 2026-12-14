@@ -205,6 +205,20 @@ public class DummySteele {
 		return tempList;
 	}
 	
+	public static ArrayList<ChunkCoordinates> findOpenFloorBlocks(World w, int x, int y, int z, int dist) {
+		ArrayList<ChunkCoordinates> openList = findOpenBlocks(w, x, y, z, dist);
+		ArrayList<ChunkCoordinates> floorList = new ArrayList<ChunkCoordinates>();
+		if (openList.size() > 0) {
+			for (ChunkCoordinates c : openList) {
+				if (w.getBlock(c.posX, c.posY - 1, c.posZ) != Blocks.air) {
+					floorList.add(c);
+				}
+				
+			}
+		}
+		return floorList;
+	}
+	
 	public static void SpamDebugMessage(int padSpace, String message) {
 		SpamDebugMessage(padSpace, message, "");
 	}

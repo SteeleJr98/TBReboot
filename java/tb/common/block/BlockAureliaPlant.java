@@ -2,16 +2,21 @@ package tb.common.block;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
+
+import java.util.ArrayList;
 import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+import tb.core.TBCore;
 import tb.init.TBBlocks;
+import tb.utils.DummySteele;
 
 
 public class BlockAureliaPlant extends Block {
@@ -43,12 +48,19 @@ public class BlockAureliaPlant extends Block {
 		checkForMoonlight(w, x, y, z);
 		if (w.getBlockMetadata(x, y, z) == 1) {
 
-			int rndX = x + rnd.nextInt(8) - rnd.nextInt(8);
-			int rndZ = z + rnd.nextInt(8) - rnd.nextInt(8);
-			int rndY = findSutableGround(w, rndX, y + 2, rndZ) + 1;
-			if (rndY > 2) {
-				w.setBlock(rndX, rndY, rndZ, TBBlocks.aureliaPetal, 0, 3);
+			ArrayList<ChunkCoordinates> floorBlocks = DummySteele.findOpenFloorBlocks(w, x, y, z, 8);
+			if (floorBlocks.size() > 0) {
+				int index = w.rand.nextInt(floorBlocks.size());
+				ChunkCoordinates coords = floorBlocks.get(index);
+				w.setBlock(coords.posX, coords.posY, coords.posZ, TBBlocks.aureliaPetal, 0, 3);
 			}
+			
+//			int rndX = x + rnd.nextInt(8) - rnd.nextInt(8);
+//			int rndZ = z + rnd.nextInt(8) - rnd.nextInt(8);
+//			int rndY = findSutableGround(w, rndX, y + 2, rndZ) + 1;
+//			if (rndY > 2) {
+//				w.setBlock(rndX, rndY, rndZ, TBBlocks.aureliaPetal, 0, 3);
+//			}
 		} 
 	}
 
@@ -58,10 +70,12 @@ public class BlockAureliaPlant extends Block {
 		}
 		return y;
 	}
+	
+
 
 
 	public int tickRate(World w) {
-		return 10;
+		return TBCore.isDev ? 100 : 10;
 	}
 
 
