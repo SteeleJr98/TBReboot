@@ -131,7 +131,8 @@ public class TBTobacco extends Item implements ITobacco {
 		case 3://hunger
 			if (!smoker.worldObj.isRemote) {
 
-				smoker.getFoodStats().addStats(isSilverwood == 2 ? 5 : 3, 3.0F);
+				smoker.getFoodStats().addStats(isSilverwood == 2 ? 10 : 6, 3.0F);
+				
 				if (isSilverwood == 0 && smoker.worldObj.rand.nextFloat() <= 0.4F) {
 					smoker.addPotionEffect(new PotionEffect(Potion.confusion.id, 200, 0, true));
 				}
